@@ -4,6 +4,10 @@ const path = require('path');
 
 const app = express();
 const PORT = 3001;
+// A simple homepage so the server doesn't show an error when visited
+app.get('/', (req, res) => {
+    res.send("🟢 Course Tracker WebSocket Server is Live and Running!");
+});
 
 // Serve static files from the 'public' directory
 app.use(express.static(path.join(__dirname, 'public')));
